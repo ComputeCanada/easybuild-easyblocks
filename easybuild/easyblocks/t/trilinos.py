@@ -130,7 +130,8 @@ class EB_Trilinos(CMakeMake):
             libdirs = os.getenv('%s_LIB_DIR' % dep)
             if self.toolchain.comp_family() == toolchain.GCC:  # @UndefinedVariable
                 if get_software_version('gcc') >= '12.0':
-                    libdirs += ";%s/../../lib/gcc/x86_64-pc-linux-gnu/12" % get_software_root('GCC')
+                    gccver = get_software_version('gcc').split('.')[0]
+                    libdirs += ";%s/../../lib/gcc/x86_64-pc-linux-gnu/%s" % (get_software_root('GCC'), gccver)
                 else:
                     libdirs += ";%s/lib" % get_software_root('GCC')
             self.cfg.update('configopts', '-D%s_LIBRARY_DIRS="%s"' % (dep, libdirs))
