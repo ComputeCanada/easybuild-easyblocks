@@ -146,7 +146,8 @@ class EB_Amber(CMakeMake):
 
         # CMake will search a previous install directory for Amber-compiled libs. We will therefore
         # manually clean the install directory prior to configuration.
-        clean_dir(self.installdir)
+        if self.iter_idx == 0:
+            clean_dir(self.installdir)
 
         external_libs_list = []
 
