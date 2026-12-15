@@ -157,6 +157,8 @@ class EB_Trilinos(CMakeMake):
             self.cfg.update('configopts', "-DTPL_ENABLE_UMFPACK:BOOL=ON")
             self.cfg.update('configopts', "-DTPL_ENABLE_Cholmod:BOOL=ON")
             incdir = os.path.join(suitesparse, "include")
+            if os.path.exists(os.path.join(incdir, "suitesparse")):
+                incdir = os.path.join(incdir, "suitesparse")
             libdir = os.path.join(suitesparse, "lib")
             libs = ["UMFPACK", "CHOLMOD", "COLAMD", "AMD", "CCOLAMD", "CAMD"]
             libnames = [lib.lower() for lib in libs]
