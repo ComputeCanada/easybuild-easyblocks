@@ -285,6 +285,12 @@ class EB_Trilinos(CMakeMake):
         if LooseVersion(self.version) < LooseVersion('16.1'):
             libs = sorted(libs + ["Intrepid", "Komplex", "ML", "Moertel", "Rythmos"])
 
+        # Removed after 16.2
+        if LooseVersion(self.version) > LooseVersion('16.2'):
+            for lib in ['Amesos', 'AztecOO', 'Epetra', 'Ifpack', 'Isorropia', 'Triutils']:
+                libs.remove(lib)
+            libs.extend(['Amesos2', 'Ifpack2'])
+
         libs = [x for x in libs if x not in self.cfg['skip_exts']]
 
         # Teuchos was refactored in 11.2
@@ -300,7 +306,9 @@ class EB_Trilinos(CMakeMake):
         # libgaleri was split into libgaleri-epetra & libgaleri-xpetra
         if LooseVersion(self.version) >= LooseVersion('12.6'):
             libs.remove('Galeri')
-            libs.extend(['galeri-epetra', 'galeri-xpetra'])
+            if LooseVersion(self.version) <= LooseVersion('16.2'):
+                libs.append('galeri-epetra')
+            libs.append('galeri-xpetra')
 
         # Mesquite and MOOCHO packages gone in 12.18:
         if LooseVersion(self.version) >= LooseVersion('12.18'):
