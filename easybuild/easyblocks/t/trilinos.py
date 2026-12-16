@@ -287,12 +287,6 @@ class EB_Trilinos(CMakeMake):
 
         libs = [x for x in libs if x not in self.cfg['skip_exts']]
 
-        #Komplex and Moertel and Rythmos packages gone in 15.0
-        if (LooseVersion(self.version) >= LooseVersion('15.0') and
-            LooseVersion(self.version) < LooseVersion('16.1')):
-            libs.remove('Komplex')
-            libs.remove('Moertel')
-            libs.remove('Rythmos')
         # Teuchos was refactored in 11.2
         if LooseVersion(self.version) >= LooseVersion('11.2') and 'Teuchos' in libs:
             libs.remove('Teuchos')
